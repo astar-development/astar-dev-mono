@@ -20,6 +20,8 @@
     ]
   },
   "enabledPlugins": {
+    "caveman@caveman": true,
+    "ponytail@ponytail": true,
     "csharp-lsp@claude-plugins-official": true,
     "serena@anthropic-plugin-directory": false
   },
@@ -70,24 +72,6 @@
             "command": "/home/jbarden/.local/bin/graphify hook-guard read"
           }
         ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-mode-only-commit.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-dirty-pr.sh"
-          }
-        ]
       }
     ]
   },
@@ -95,5 +79,26 @@
     "type": "command",
     "command": "~/.claude/statusline.sh",
     "padding": 2
-  }
+  },
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "theme": "dark"
 }
