@@ -40,6 +40,6 @@ public sealed class TagCatalogue(IScopedRunner scopedRunner) : ITagCatalogue
             if (ignoreFlagRemoved) _ = (await ignoredWallpapers.ForgetAllAsync(cancellationToken)).GetOrThrow();
 
             return Unit.Instance;
-        }, cancellationToken)));
+        }, cancellationToken), cancellationToken));
     }
 }

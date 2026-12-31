@@ -11,9 +11,9 @@ public abstract record Option<T>
     /// <summary>Implicitly converts a value to an <see cref="Option{T}" />.</summary>
     /// <param name="value">The value to wrap. Null becomes <see cref="None" />.</param>
     public static implicit operator Option<T>(T? value) =>
-        value != null
-            ? new Some(value)
-            : None.Instance;
+        value is null
+            ? None.Instance
+            : new Some(value);
 
     /// <summary>Pattern matches on the option.</summary>
     /// <typeparam name="TResult">The return type.</typeparam>
