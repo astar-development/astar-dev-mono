@@ -148,6 +148,17 @@ public sealed class GivenATagCatalogue : IDisposable
         result.Match(_ => (Exception?)null, exception => exception).ShouldBeSameAs(failure);
     }
 
+    [Fact]
+    public async Task when_the_save_is_already_cancelled_then_no_transaction_is_started()
+    {
+        query.Tags.Add(CreateTag(1, "cats", ignoreImage: false));
+        var cancelledToken = new CancellationToken(canceled: true);
+
+        await Should.ThrowAsync<OperationCanceledException>(() => catalogue.SaveFlagsAsync(new Dictionary<int, TagFlags> { [1] = new(true, false, false) }, cancelledToken));
+
+        unitOfWork.TransactionCount.ShouldBe(0);
+    }
+
     public void Dispose() => serviceProvider.Dispose();
 
     private static TagEntity CreateTag(int wallhavenTagId, string name, bool ignoreImage, bool isName = false, bool isFamous = false) => new()
