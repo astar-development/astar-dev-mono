@@ -20,6 +20,8 @@
     ]
   },
   "enabledPlugins": {
+    "caveman@caveman": true,
+    "ponytail@ponytail": true,
     "csharp-lsp@claude-plugins-official": true,
     "serena@anthropic-plugin-directory": false
   },
@@ -95,5 +97,26 @@
     "type": "command",
     "command": "~/.claude/statusline.sh",
     "padding": 2
-  }
+  },
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "theme": "dark"
 }

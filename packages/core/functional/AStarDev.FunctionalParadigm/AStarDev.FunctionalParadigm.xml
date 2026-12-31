@@ -246,6 +246,27 @@
         <member name="M:AStarDev.FunctionalParadigm.Failure`1.#ctor(System.Exception)">
             <summary>Represents a failed <see cref="T:AStarDev.FunctionalParadigm.Exceptional`1" /> carrying the captured exception.</summary>
         </member>
+        <member name="T:AStarDev.FunctionalParadigm.FoldExtensions">
+            <summary>Folds a sequence into one value through steps that can fail.</summary>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.FoldExtensions.Fold``3(System.Collections.Generic.IEnumerable{``0},``1,System.Func{``1,``0,AStarDev.FunctionalParadigm.Result{``1,``2}})">
+            <inheritdoc cref="M:AStarDev.FunctionalParadigm.FoldExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.Fold``2(``0,System.Func{``0,`0,AStarDev.FunctionalParadigm.Result{``0,``1}})"/>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.FoldExtensions.FoldAsync``3(System.Collections.Generic.IEnumerable{``0},``1,System.Func{``1,``0,System.Threading.Tasks.Task{AStarDev.FunctionalParadigm.Result{``1,``2}}})">
+            <inheritdoc cref="M:AStarDev.FunctionalParadigm.FoldExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.FoldAsync``2(``0,System.Func{``0,`0,System.Threading.Tasks.Task{AStarDev.FunctionalParadigm.Result{``0,``1}}})"/>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.FoldExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.Fold``2(``0,System.Func{``0,`0,AStarDev.FunctionalParadigm.Result{``0,``1}})">
+            <summary>Folds the items, in order, into one value through a step that can fail. The first <see cref="T:AStarDev.FunctionalParadigm.Fail`2" /> stops the fold: later items are not visited.</summary>
+            <param name="seed">The value before the first item; returned unchanged when there are no items.</param>
+            <param name="step">Combines the value so far with the next item into a new value.</param>
+            <returns>The folded value, or the first failure.</returns>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.FoldExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.FoldAsync``2(``0,System.Func{``0,`0,System.Threading.Tasks.Task{AStarDev.FunctionalParadigm.Result{``0,``1}}})">
+            <summary><c>Fold</c> with an asynchronous step, awaited one item at a time in order. The first <see cref="T:AStarDev.FunctionalParadigm.Fail`2" /> stops the fold: later steps never start.</summary>
+            <param name="seed">The value before the first item; returned unchanged when there are no items.</param>
+            <param name="step">Combines the value so far with the next item into a new value.</param>
+            <returns>The folded value, or the first failure.</returns>
+        </member>
         <member name="T:AStarDev.FunctionalParadigm.LinqExtensions">
             <summary>LINQ extensions that return <see cref="T:AStarDev.FunctionalParadigm.Option`1" /> values, bridging the functional and imperative paradigms.</summary>
         </member>
@@ -280,6 +301,28 @@
             <param name="predicate">The condition an element must satisfy.</param>
             <param name="cancellationToken">A token used to observe cancellation of the enumeration.</param>
         </member>
+        <member name="T:AStarDev.FunctionalParadigm.MapErrorExtensions">
+            <summary>Translates the error of a <see cref="T:AStarDev.FunctionalParadigm.Result`2" />.</summary>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.MapErrorExtensions.MapError``3(AStarDev.FunctionalParadigm.Result{``0,``1},System.Func{``1,``2})">
+            <inheritdoc cref="M:AStarDev.FunctionalParadigm.MapErrorExtensions.&lt;G&gt;$DC8BAE8433B4FC83F187608B8FF7EFE4`2.MapError``1(System.Func{`1,``0})"/>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.MapErrorExtensions.MapErrorAsync``3(System.Threading.Tasks.Task{AStarDev.FunctionalParadigm.Result{``0,``1}},System.Func{``1,``2})">
+            <inheritdoc cref="M:AStarDev.FunctionalParadigm.MapErrorExtensions.&lt;G&gt;$2346486F2E40D7C628BE9FC89F4DEE3D`2.MapErrorAsync``1(System.Func{`1,``0})"/>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.MapErrorExtensions.&lt;G&gt;$DC8BAE8433B4FC83F187608B8FF7EFE4`2.MapError``1(System.Func{`1,``0})">
+            <summary>
+            Translates the error of a failure and passes a success through untouched. Use it where one module's errors
+            become another's, so internal error types do not leak across the boundary.
+            </summary>
+            <param name="map">Runs only for a <see cref="T:AStarDev.FunctionalParadigm.Fail`2" />. An exception it throws propagates.</param>
+            <returns>An <see cref="T:AStarDev.FunctionalParadigm.Ok`2" /> with the same value, or a <see cref="T:AStarDev.FunctionalParadigm.Fail`2" /> holding the translated error.</returns>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.MapErrorExtensions.&lt;G&gt;$2346486F2E40D7C628BE9FC89F4DEE3D`2.MapErrorAsync``1(System.Func{`1,``0})">
+            <summary><c>MapError</c> on a task: translates the error of a failure and passes a success through.</summary>
+            <param name="map">Runs only for a <see cref="T:AStarDev.FunctionalParadigm.Fail`2" />.</param>
+            <returns>The translated result.</returns>
+        </member>
         <member name="T:AStarDev.FunctionalParadigm.Option">
             <summary>Factory methods for constructing <see cref="T:AStarDev.FunctionalParadigm.Option`1" /> instances.</summary>
         </member>
@@ -291,6 +334,16 @@
         <member name="M:AStarDev.FunctionalParadigm.Option.None``1">
             <summary>Creates an <see cref="T:AStarDev.FunctionalParadigm.Option`1" /> in the absent state.</summary>
             <typeparam name="T">The type the option would have wrapped.</typeparam>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.Option.FromNullable``1(``0)">
+            <summary>Creates an <see cref="T:AStarDev.FunctionalParadigm.Option`1" /> from a reference that may be <see langword="null" />.</summary>
+            <typeparam name="T">The type of the wrapped value.</typeparam>
+            <param name="value">The value; <see langword="null" /> gives the absent state.</param>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.Option.FromNullable``1(System.Nullable{``0})">
+            <summary>Creates an <see cref="T:AStarDev.FunctionalParadigm.Option`1" /> from a nullable value type.</summary>
+            <typeparam name="T">The type of the wrapped value.</typeparam>
+            <param name="value">The value; <see langword="null" /> gives the absent state.</param>
         </member>
         <member name="T:AStarDev.FunctionalParadigm.OptionExtensions">
             <summary>Functional helpers and utilities for working with <see cref="T:AStarDev.FunctionalParadigm.Option`1" />.</summary>
@@ -348,6 +401,9 @@
         </member>
         <member name="M:AStarDev.FunctionalParadigm.OptionExtensions.Filter``1(AStarDev.FunctionalParadigm.Option{``0},System.Func{``0,System.Boolean})">
             <inheritdoc cref="M:AStarDev.FunctionalParadigm.OptionExtensions.&lt;G&gt;$C454C4B9D8552797FD29B9D8DB546ED9`1.Filter(System.Func{`0,System.Boolean})"/>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.OptionExtensions.GetValueOrDefault``1(AStarDev.FunctionalParadigm.Option{``0},``0)">
+            <inheritdoc cref="M:AStarDev.FunctionalParadigm.OptionExtensions.&lt;G&gt;$C454C4B9D8552797FD29B9D8DB546ED9`1.GetValueOrDefault(`0)"/>
         </member>
         <member name="M:AStarDev.FunctionalParadigm.OptionExtensions.MapOrDefault``2(AStarDev.FunctionalParadigm.Option{``0},System.Func{``0,``1},``1)">
             <inheritdoc cref="M:AStarDev.FunctionalParadigm.OptionExtensions.&lt;G&gt;$C454C4B9D8552797FD29B9D8DB546ED9`1.MapOrDefault``1(System.Func{`0,``0},``0)"/>
@@ -451,6 +507,10 @@
         <member name="M:AStarDev.FunctionalParadigm.OptionExtensions.&lt;G&gt;$C454C4B9D8552797FD29B9D8DB546ED9`1.Filter(System.Func{`0,System.Boolean})">
             <summary>Filters an option by a predicate, turning Some values that don't satisfy the predicate into None.</summary>
         </member>
+        <member name="M:AStarDev.FunctionalParadigm.OptionExtensions.&lt;G&gt;$C454C4B9D8552797FD29B9D8DB546ED9`1.GetValueOrDefault(`0)">
+            <summary>Returns the value if present, or <paramref name="fallback" />.</summary>
+            <param name="fallback">The value returned for the absent state.</param>
+        </member>
         <member name="M:AStarDev.FunctionalParadigm.OptionExtensions.&lt;G&gt;$C454C4B9D8552797FD29B9D8DB546ED9`1.MapOrDefault``1(System.Func{`0,``0},``0)">
             <summary>Maps the value if present, or returns a default value.</summary>
         </member>
@@ -519,6 +579,16 @@
         </member>
         <member name="M:AStarDev.FunctionalParadigm.OptionLinqExtensions.&lt;G&gt;$4BAF9C28FADC8F1179AF6B9FBCD9FDEB`1.SelectAwaitAsync``1(System.Func{`0,System.Threading.Tasks.Task{``0}})">
             <summary>Asynchronously projects the value of a <see cref="T:System.Threading.Tasks.Task`1" /> using the specified function.</summary>
+        </member>
+        <member name="T:AStarDev.FunctionalParadigm.OptionReferenceExtensions">
+            <summary>Operators on an <see cref="T:AStarDev.FunctionalParadigm.Option`1" /> of a reference type.</summary>
+            <remarks>Separate from <see cref="T:AStarDev.FunctionalParadigm.OptionExtensions" /> because its value-type <c>ToNullable</c> has the same signature.</remarks>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.OptionReferenceExtensions.ToNullable``1(AStarDev.FunctionalParadigm.Option{``0})">
+            <inheritdoc cref="M:AStarDev.FunctionalParadigm.OptionReferenceExtensions.&lt;G&gt;$E80363A2ABB9270AA96BB2687CDF8815`1.ToNullable"/>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.OptionReferenceExtensions.&lt;G&gt;$E80363A2ABB9270AA96BB2687CDF8815`1.ToNullable">
+            <summary>Converts an <see cref="T:AStarDev.FunctionalParadigm.Option`1" /> of a reference type to the value, or <see langword="null" /> when absent.</summary>
         </member>
         <member name="T:AStarDev.FunctionalParadigm.Option`1">
             <summary>Represents an optional value that may be present (<see cref="T:AStarDev.FunctionalParadigm.Option`1.Some" />) or absent (<see cref="T:AStarDev.FunctionalParadigm.Option`1.None" />).</summary>
@@ -894,6 +964,15 @@
         </member>
         <member name="M:AStarDev.FunctionalParadigm.Try.RunAsync``1(System.Func{System.Threading.Tasks.Task{``0}})">
             <summary>Runs the specified asynchronous operation, capturing any thrown exception (other than <see cref="T:System.OperationCanceledException" />) into a <see cref="T:AStarDev.FunctionalParadigm.Failure`1" />.</summary>
+        </member>
+        <member name="M:AStarDev.FunctionalParadigm.Try.RunAsync``1(System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
+            <summary>
+                Runs an asynchronous operation that takes <paramref name="cancellationToken" />, throwing immediately if it
+                is cancelled, and otherwise capturing any thrown exception (other than
+                <see cref="T:System.OperationCanceledException" />) into a <see cref="T:AStarDev.FunctionalParadigm.Failure`1" />.
+            </summary>
+            <param name="operation">The operation; receives <paramref name="cancellationToken" />.</param>
+            <param name="cancellationToken">Passed to <paramref name="operation" />.</param>
         </member>
         <member name="M:AStarDev.FunctionalParadigm.Try.RunAsync``1(System.Func{System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
             <summary>

@@ -46,6 +46,16 @@ public static class Try
     }
 
     /// <summary>
+    ///     Runs an asynchronous operation that takes <paramref name="cancellationToken" />, throwing immediately if it
+    ///     is cancelled, and otherwise capturing any thrown exception (other than
+    ///     <see cref="OperationCanceledException" />) into a <see cref="Failure{T}" />.
+    /// </summary>
+    /// <param name="operation">The operation; receives <paramref name="cancellationToken" />.</param>
+    /// <param name="cancellationToken">Passed to <paramref name="operation" />.</param>
+    public static Task<Exceptional<T>> RunAsync<T>(Func<CancellationToken, Task<T>> operation, CancellationToken cancellationToken)
+        => RunAsync(() => operation(cancellationToken), cancellationToken);
+
+    /// <summary>
     ///     Runs the specified asynchronous operation, throwing immediately if <paramref name="cancellationToken" />
     ///     is cancelled, and otherwise capturing any thrown exception (other than
     ///     <see cref="OperationCanceledException" />) into a <see cref="Failure{T}" />.

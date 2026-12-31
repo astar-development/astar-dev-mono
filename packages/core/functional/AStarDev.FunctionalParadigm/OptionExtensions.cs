@@ -151,6 +151,10 @@ public static class OptionExtensions
                          some => predicate(some) ? option : Option.None<T>(),
                          Option.None<T>);
 
+        /// <summary>Returns the value if present, or <paramref name="fallback" />.</summary>
+        /// <param name="fallback">The value returned for the absent state.</param>
+        public T GetValueOrDefault(T fallback) => option.Match(value => value, () => fallback);
+
         /// <summary>Maps the value if present, or returns a default value.</summary>
         public TResult MapOrDefault<TResult>(Func<T, TResult> map, TResult defaultValue)
             => option.Match(map, () => defaultValue);
