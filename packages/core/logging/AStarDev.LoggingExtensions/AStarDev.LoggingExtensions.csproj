@@ -10,6 +10,7 @@
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageReleaseNotes>
+        v4.4.0 feat(functional): add MapError, Fold, FromNullable and related operators (#1950)
         v4.3.4 fix(sonar): pass CancellationToken and fix new-code issues (#1938)
         v4.3.3 perf(cloudsync): span-based tokenising and phrase lookup for the path signals (#1889)
         v0.7.1 fix(cloudsync): classification wiring review leftovers (#1856)
